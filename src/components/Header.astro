@@ -1,19 +1,20 @@
 ---
 import { site } from '../site.config';
+import { url } from '../lib/url';
 
 const nav = [
-  { label: 'About', href: '/' },
-  { label: 'Experience', href: '/#experience' },
-  { label: 'Research', href: '/#research' },
-  { label: 'Projects', href: '/projects' },
-  { label: 'Resume', href: site.resume },
-  { label: 'CV', href: site.cv },
+  { label: 'About', href: url('/') },
+  { label: 'Experience', href: url('/#experience') },
+  { label: 'Research', href: url('/#research') },
+  { label: 'Projects', href: url('/projects') },
+  { label: 'Resume', href: url(site.resume) },
+  { label: 'CV', href: url(site.cv) },
 ];
 ---
 
 <header class="border-b border-gray-200">
   <div class="mx-auto flex max-w-[920px] flex-wrap items-center justify-between gap-4 px-7 py-5">
-    <a href="/" class="font-serif text-[21px] font-semibold text-ink hover:text-ink hover:no-underline">
+    <a href={url('/')} class="font-serif text-[21px] font-semibold text-ink hover:text-ink hover:no-underline">
       {site.name}
     </a>
     <nav aria-label="Main" class="flex flex-wrap gap-x-6 gap-y-2 text-[15px]">

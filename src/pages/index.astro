@@ -10,6 +10,7 @@ import ProjectCard from '../components/ProjectCard.astro';
 import { Content as About } from '../content/about.md';
 import { inlineLinks } from '../lib/inline';
 import { site } from '../site.config';
+import { url } from '../lib/url';
 
 // Put a photo at src/assets/headshot.jpg (or .png / .webp) and it appears automatically.
 const headshots = import.meta.glob<{ default: ImageMetadata }>('../assets/headshot.{jpg,jpeg,png,webp}', { eager: true });
@@ -38,8 +39,8 @@ const fmtDate = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', yea
         <p class="text-[15px] font-medium text-accent">{site.tagline}</p>
         <div class="prose-body"><About /></div>
         <div class="flex flex-wrap gap-2.5 pt-1.5">
-          <ButtonLink href={site.resume} primary>Resume (PDF)</ButtonLink>
-          <ButtonLink href={site.cv}>CV (PDF)</ButtonLink>
+          <ButtonLink href={url(site.resume)} primary>Resume (PDF)</ButtonLink>
+          <ButtonLink href={url(site.cv)}>CV (PDF)</ButtonLink>
           <ButtonLink href={`mailto:${site.email}`}>Email</ButtonLink>
           <ButtonLink href={site.links.github}>GitHub</ButtonLink>
           <ButtonLink href={site.links.linkedin}>LinkedIn</ButtonLink>
@@ -114,7 +115,7 @@ const fmtDate = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', yea
       <div class="grid grid-cols-[repeat(auto-fit,minmax(320px,1fr))] gap-x-6 gap-y-10">
         {featured.map((project, i) => <ProjectCard project={project} tint={i} />)}
       </div>
-      <a href="/projects" class="text-[15px] font-semibold">All projects →</a>
+      <a href={url('/projects')} class="text-[15px] font-semibold">All projects →</a>
     </Section>
 
     <Section id="education" title="Education & honors">

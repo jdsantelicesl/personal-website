@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
+import { url } from '../lib/url';
 
 interface Props {
   project: CollectionEntry<'projects'>;
@@ -10,7 +11,7 @@ const { project, tint = 0 } = Astro.props;
 const { title, summary, when, tech, image, imageAlt, links } = project.data;
 
 // Projects with their own website link straight to it; the rest open their page here.
-const href = links.site ?? `/projects/${project.id}`;
+const href = links.site ?? url(`/projects/${project.id}`);
 const external = Boolean(links.site);
 
 // Placeholder tints, used until the project has an image.

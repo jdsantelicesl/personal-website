@@ -53,4 +53,5 @@ If a content file has a mistake (a missing title, a bad date), `npm run build` f
 
 1. Push this folder to its own GitHub repository.
 2. In the repo: **Settings → Pages → Source: GitHub Actions**.
-3. Custom domain: add it under **Settings → Pages**, add the DNS records GitHub shows, then set `site` in `astro.config.mjs` to the same URL.
+3. Custom domain: add it under **Settings → Pages**, add the DNS records GitHub shows, then in `astro.config.mjs` set `site` to that URL and delete the `base` line.
+4. Internal links must go through `url()` from `src/lib/url.ts` so they include the base path.
