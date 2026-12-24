@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  item: CollectionEntry<'research'>;
+}
+const { title, where, when, summary, highlights, links } = Astro.props.item.data;
+const linkList = Object.entries(links);
+---
+
+<article class="flex flex-col gap-2 rounded-xl border border-gray-200 p-6">
+  <p class="text-[13px] font-medium text-accent">{when.toUpperCase()}</p>
+  <h3 class="font-sans text-lg font-semibold">{title}</h3>
+  <p class="text-[15px] text-gray-600">{where}</p>
+  <p class="text-[15px] leading-relaxed text-gray-700">{summary}</p>
+  {highlights.length > 0 && (
+    <ul class="mt-1 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-gray-600">
+      {highlights.map((h) => <li>{h}</li>)}
+    </ul>
+  )}
+  {linkList.length > 0 && (
+    <p class="mt-1 flex flex-wrap gap-x-3 text-sm font-medium">
+      {linkList.map(([label, href]) => <a href={href}>{label}</a>)}
+    </p>
+  )}
+</article>

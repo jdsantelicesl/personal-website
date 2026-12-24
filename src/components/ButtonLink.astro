@@ -1,0 +1,22 @@
+---
+interface Props {
+  href: string;
+  primary?: boolean;
+}
+const { href, primary = false } = Astro.props;
+const external = href.startsWith('http');
+---
+
+<a
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener' : undefined}
+  class:list={[
+    'inline-flex min-h-11 items-center rounded-lg px-4 text-[15px] font-medium hover:no-underline',
+    primary
+      ? 'bg-accent px-5 font-semibold text-white hover:bg-accent-dark hover:text-white'
+      : 'border border-gray-300 text-ink hover:border-gray-400 hover:text-ink',
+  ]}
+>
+  <slot />
+</a>

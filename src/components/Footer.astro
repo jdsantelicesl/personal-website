@@ -1,0 +1,11 @@
+---
+import { site } from '../site.config';
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-gray-200">
+  <div class="mx-auto flex max-w-[920px] flex-wrap justify-between gap-4 px-7 py-7 text-sm text-gray-500">
+    <span>© {year} {site.name}</span>
+    <a href={`mailto:${site.email}`}>{site.email}</a>
+  </div>
+</footer>

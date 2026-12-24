@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+/* Design tokens. Change the accent here to recolor the whole site
+   (e.g. Berkeley blue: #003262). */
+@theme {
+  --color-accent: #1d4ed8;
+  --color-accent-dark: #1e3a8a;
+  --color-ink: #1f2328;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-serif: "Source Serif 4 Variable", Georgia, serif;
+}
+
+@layer base {
+  html {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+  a {
+    @apply text-accent hover:text-accent-dark hover:underline;
+  }
+  h1, h2, h3 {
+    @apply font-serif;
+  }
+}
+
+/* Styles for Markdown rendered from content files (about.md, project pages). */
+@layer components {
+  .prose-body {
+    @apply text-[17px] leading-[1.7] text-gray-700;
+  }
+  .prose-body > * + * {
+    @apply mt-4;
+  }
+  .prose-body h2 {
+    @apply mt-10 text-2xl font-semibold text-ink;
+  }
+  .prose-body h3 {
+    @apply mt-8 text-xl font-semibold text-ink;
+  }
+  .prose-body strong {
+    @apply font-semibold text-ink;
+  }
+  .prose-body ul {
+    @apply list-disc pl-6;
+  }
+  .prose-body ol {
+    @apply list-decimal pl-6;
+  }
+  .prose-body code {
+    @apply rounded bg-gray-100 px-1.5 py-0.5 text-[0.9em];
+  }
+  .prose-body img {
+    @apply rounded-xl;
+  }
+}

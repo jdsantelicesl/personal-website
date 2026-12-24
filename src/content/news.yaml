@@ -1,0 +1,16 @@
+# Newest first is not required: the site sorts by date. The home page shows the latest 6.
+# Links use Markdown style: [text](https://...)
+- date: 2026-12-01
+  text: Finetuned Qwen2.5-0.5B-Instruct with SFT and GRPO, raising science QA accuracy from 20% to 52%.
+- date: 2026-12-01
+  text: Finished a [camera-guided water turret](https://jdsantelicesl.github.io/blastoise-website/) built with ROS 2 that hits a target from 1.5 m.
+- date: 2026-10-29
+  text: Accepted an offer to join [Ivo](https://www.ivo.ai/) as a software engineering intern for summer 2027.
+- date: 2026-09-01
+  text: Joined the ARC Lab at Berkeley AI Research (BAIR) to work on generalization in vision-language-action models.
+- date: 2026-06-01
+  text: Started a software engineering internship at Hinge Health in San Francisco.
+- date: 2025-12-01
+  text: Named to the UC Berkeley Dean's List.
+- date: 2025-08-01
+  text: Transferred to UC Berkeley to study EECS.

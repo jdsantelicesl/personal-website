@@ -1,0 +1,23 @@
+---
+import { site } from '../site.config';
+
+const nav = [
+  { label: 'About', href: '/' },
+  { label: 'Experience', href: '/#experience' },
+  { label: 'Research', href: '/#research' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'Resume', href: site.resume },
+  { label: 'CV', href: site.cv },
+];
+---
+
+<header class="border-b border-gray-200">
+  <div class="mx-auto flex max-w-[920px] flex-wrap items-center justify-between gap-4 px-7 py-5">
+    <a href="/" class="font-serif text-[21px] font-semibold text-ink hover:text-ink hover:no-underline">
+      {site.name}
+    </a>
+    <nav aria-label="Main" class="flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
+      {nav.map((item) => <a href={item.href} class="text-gray-600 hover:text-ink">{item.label}</a>)}
+    </nav>
+  </div>
+</header>

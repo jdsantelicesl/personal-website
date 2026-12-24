@@ -1,0 +1,28 @@
+# Listed in the order written here.
+- role: Undergraduate Researcher
+  org: ARC Lab, Berkeley AI Research
+  when: Sept 2026 – present
+  detail: Robot learning research on vision-language-action models with Prof. Roberto Horowitz.
+- role: Software Engineering Intern
+  org: Hinge Health, San Francisco
+  when: June – Aug 2026
+  detail: Shipped client-facing A/B tests that raised in-app referrals 6% and accepted members 3%; backfilled 212,000+ production SQL rows and built a CI pipeline for integration tests.
+- role: Student Assistant
+  org: RPS Solar, Woodland, CA
+  when: July – Aug 2025
+  detail: Installed and tested battery banks, inverters and hydraulic solar array systems on solar-powered trailers.
+- role: Research Assistant
+  org: Prof. Luis Mendez-Nuñes, Davis, CA
+  when: June – Aug 2025
+  detail: Built a Python tool to animate output from a Fortran meteorological simulation.
+- role: Student Assistant
+  org: Caltrans Traffic Operations, Sacramento
+  when: June – Aug 2024
+  detail: Worked with a team of 4 electrical engineers revising the California Plans Preparation Manual.
+- role: Founder & President
+  org: SCC Programming Club
+  when: Nov 2023 – Nov 2024
+  detail: Founded the club and organized meetings for 180+ members; raised $1,000+ through grant petitions and lectured on CS basics, web and game development.
+- role: Math and Chemistry Tutor
+  org: Sacramento City College
+  when: Aug 2023 – July 2024

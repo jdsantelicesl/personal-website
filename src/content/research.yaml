@@ -1,0 +1,9 @@
+- title: Generalization in vision-language-action models
+  where: ARC Lab, Berkeley AI Research (BAIR) · Advisor Prof. Roberto Horowitz
+  when: Sept 2026 – present
+  summary: How well do vision-language-action (VLA) models generalize to new object positions, camera views and tasks?
+  highlights:
+    - Finetuned π0.5-LIBERO with LoRA on 750 MimicGen demos across 2 tasks, raising simulated stacking success over a 2.5× wider position range from 58% to 76% versus a single-task baseline (250 rollouts per model).
+    - Built two simulation environments that separate object position from camera view, showing that multitask training improved position generalization but not camera-view generalization.
+    - Generated MimicGen datasets for stacking, square and threading tasks from 10 human demos each.
+    - Assembled and calibrated a bimanual SO-101 (XLeRobot) setup from parts to a working system, and collected data with leader-arm teleoperation.

@@ -1,0 +1,12 @@
+# Papers and posters. Empty for now; add entries like this and they appear under Research:
+#
+# - title: "Paper title"
+#   authors: ["Juan Santelices", "Coauthor", "Roberto Horowitz"]
+#   venue: "Venue Workshop"
+#   year: 2027
+#   kind: workshop        # paper | workshop | preprint | poster | thesis
+#   summary: One sentence a non-specialist can follow.
+#   links:
+#     pdf: https://...
+#     code: https://...
+[]

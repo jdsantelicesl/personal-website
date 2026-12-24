@@ -1,0 +1,37 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { site } from '../site.config';
+
+interface Props {
+  pub: CollectionEntry<'publications'>;
+}
+const { pub } = Astro.props;
+const { title, authors, venue, year, kind, summary, links } = pub.data;
+
+const kindLabel = kind === 'poster' ? 'Poster' : kind === 'preprint' ? 'Preprint' : '';
+const label = [kindLabel, venue, year].filter(Boolean).join(' · ').toUpperCase();
+const peerReviewed = kind === 'paper' || kind === 'workshop';
+const linkLabels: Record<string, string> = {
+  pdf: 'PDF', code: 'Code', poster: 'Poster', bibtex: 'BibTeX', writeup: 'Write-up',
+};
+const linkList = Object.entries(links).filter(([, href]) => href);
+---
+
+<article class="flex flex-col gap-2 rounded-xl border border-gray-200 p-6">
+  <p class:list={['text-[13px] font-medium', peerReviewed ? 'text-accent' : 'text-gray-500']}>{label}</p>
+  <h3 class="font-sans text-lg font-semibold">{title}</h3>
+  <p class="text-[15px] text-gray-600">
+    {authors.map((a, i) => (
+      <>
+        {a === site.name ? <strong class="font-semibold text-ink">{a}</strong> : a}
+        {i < authors.length - 1 && ', '}
+      </>
+    ))}
+  </p>
+  {summary && <p class="text-[15px] leading-relaxed text-gray-600">{summary}</p>}
+  {linkList.length > 0 && (
+    <p class="mt-1 flex flex-wrap gap-x-3 text-sm font-medium">
+      {linkList.map(([key, href]) => <a href={href}>{linkLabels[key]}</a>)}
+    </p>
+  )}
+</article>

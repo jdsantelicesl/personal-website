@@ -1,0 +1,32 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { title, summary, when, tech, image, imageAlt, links } = project.data;
+const { Content } = await render(project);
+const linkLabels: Record<string, string> = { site: 'Project site', code: 'Code', demo: 'Demo', writeup: 'Write-up', design: 'CAD model' };
+const linkList = Object.entries(links).filter(([, href]) => href);
+---
+
+<BaseLayout title={title} description={summary}>
+  <article class="mx-auto max-w-[720px]">
+    <a href="/projects" class="text-sm font-medium">← All projects</a>
+    <h1 class="mt-4 text-[40px] leading-tight font-semibold">{title}</h1>
+    <p class="mt-3 text-lg leading-relaxed text-gray-600">{summary}</p>
+    <p class="mt-3 text-sm text-gray-500">{[when, ...tech].filter(Boolean).join(' · ')}</p>
+    {linkList.length > 0 && (
+      <p class="mt-4 flex flex-wrap gap-x-4 text-[15px] font-semibold">
+        {linkList.map(([key, href]) => <a href={href}>{linkLabels[key]} →</a>)}
+      </p>
+    )}
+    {image && <Image src={image} alt={imageAlt ?? ''} width={1440} class="mt-8 w-full rounded-xl" />}
+    <div class="prose-body mt-8"><Content /></div>
+  </article>
+</BaseLayout>

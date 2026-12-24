@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  tint?: number;
+}
+const { project, tint = 0 } = Astro.props;
+const { title, summary, when, tech, image, imageAlt, links } = project.data;
+
+// Projects with their own website link straight to it; the rest open their page here.
+const href = links.site ?? `/projects/${project.id}`;
+const external = Boolean(links.site);
+
+// Placeholder tints, used until the project has an image.
+const tints = [
+  'bg-indigo-50 text-indigo-700',
+  'bg-emerald-50 text-emerald-700',
+  'bg-orange-50 text-orange-700',
+  'bg-sky-50 text-sky-700',
+];
+---
+
+<a href={href} target={external ? "_blank" : undefined} rel={external ? "noopener" : undefined} class="group flex flex-col gap-2.5 text-ink hover:text-ink hover:no-underline">
+  {image ? (
+    <Image
+      src={image}
+      alt={imageAlt ?? ''}
+      widths={[320, 640]}
+      sizes="(min-width: 900px) 280px, 100vw"
+      class="aspect-[16/10] w-full rounded-[10px] object-cover"
+    />
+  ) : (
+    <div class:list={['flex aspect-[16/10] w-full items-center justify-center rounded-[10px] text-sm', tints[tint % tints.length]]}>
+      {title}
+    </div>
+  )}
+  <span class="text-[17px] font-semibold group-hover:text-accent">{title}</span>
+  <span class="text-[15px] leading-normal text-gray-600">{summary}</span>
+  {(tech.length > 0 || when) && <span class="text-[13px] text-gray-500">{[when, tech.join(' · ')].filter(Boolean).join(' · ')}</span>}
+</a>
